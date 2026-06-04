@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Freshdesk Configuration</title>
+
+    <script async src="{{{appclient}}}"></script>
+  </head>
+
+  <body>
+    <h3>Freshdesk Configuration</h3>
+
+    <label>Domain Name</label>
+    <br />
+    <input type="text" id="domainName" />
+    <br /><br />
+
+    <label>API Key</label>
+    <br />
+    <input type="password" id="apiKey" />
+    <br /><br />
+
+    <button onclick="validateCredentials()">Validate</button>
+
+    <br /><br />
+
+    <div id="message"></div>
+
+    <script>
+      document.onreadystatechange = function () {
+        if (document.readyState === "complete") {
+          app.initialized().then(function (client) {
+            window.client = client;
+
+            console.log("CLIENT LOADED", client);
+          });
+        }
+      };
+
+      function getConfigs(configs) {
+        console.log("getConfigs called");
+
+        document.getElementById("domainName").value = configs.domainName || "";
+
+        document.getElementById("apiKey").value = configs.apiKey || "";
+      }
+
+      function postConfigs() {
+        console.log("postConfigs called");
+
+        return {
+          domainName: document.getElementById("domainName").value,
+
+          apiKey: document.getElementById("apiKey").value,
+        };
+      }
+      async function validateCredentials() {
+        let domain = document.getElementById("domainName").value.trim();
+        let apiKey = document.getElementById("apiKey").value.trim();
+
+        if (!domain) {
+          document.getElementById("message").innerText = "Domain is required";
+          return;
+        }
+        if (!apiKey) {
+          document.getElementById("message").innerText = "API Key is required";
+          return;
+        }
+
+        domain = domain.replace(/^https?:\/\//, "").replace(/\/$/, "");
+        const encodedKey = btoa(apiKey + ":X");
+
+        try {
+          const response = await window.client.request.invokeTemplate(
+            "validateFreshdesk",
+            {
+              context: { domain, encodedKey },
+            },
+          );
+
+          console.log("RESPONSE =", response);
+          document.getElementById("message").innerText =
+            "Validation Successful";
+        } catch (error) {
+          console.error("ERROR =", error);
+
+          if (error.status === 401) {
+            document.getElementById("message").innerText = "Invalid API Key";
+          } else if (error.status === 404) {
+            document.getElementById("message").innerText =
+              "Invalid Freshdesk Domain";
+          } else {
+            document.getElementById("message").innerText = "Validation Failed";
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

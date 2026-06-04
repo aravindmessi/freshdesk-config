@@ -1,0 +1,12 @@
+{
+  "validateFreshdesk": {
+    "schema": {
+      "method": "GET",
+      "host": "<%= context.domain %>",
+      "path": "/api/v2/tickets",
+      "headers": {
+        "Authorization": "Basic <%= context.encodedKey %>"
+      }
+    }
+  }
+}

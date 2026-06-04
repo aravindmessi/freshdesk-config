@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+  <title>ARAVIND TEST APP</title>
+
+  <script async src="{{{appclient}}}"></script>
+
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="styles/style.css"
+  />
+</head>
+
+<body>
+  <div class="main">
+    <h1>ARAVIND TEST APP</h1>
+
+    <p id="apptext">
+      Loading...
+    </p>
+  </div>
+
+  <script defer src="scripts/app.js"></script>
+
+  <script
+    async
+    type="module"
+    src="https://cdn.jsdelivr.net/npm/@freshworks/crayons@v4/dist/crayons/crayons.esm.js"
+  ></script>
+
+  <script
+    async
+    nomodule
+    src="https://cdn.jsdelivr.net/npm/@freshworks/crayons@v4/dist/crayons/crayons.js"
+  ></script>
+</body>
+</html>
